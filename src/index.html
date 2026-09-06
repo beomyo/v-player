@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>Video Wall</title>
+  </head>
+  <body>
+    <aside id="sidebar" class="sidebar"><div id="treeLoading" class="tree-loading" hidden role="status" aria-live="polite">正在加载目录…</div><div id="tree" class="tree"></div></aside><button id="hideSidebar" class="sidebar-collapse icon-button" title="收起目录" aria-label="收起目录">‹</button><button id="showSidebar" class="show-sidebar icon-button" title="显示目录" aria-label="显示目录">›</button><main id="wall" class="wall" aria-live="polite"></main>
+    <section id="emptyState" class="empty-state">
+      <button id="chooseButton" class="primary-button">选择文件夹</button>
+      <input id="folderInput" type="file" webkitdirectory directory multiple hidden />
+    </section>
+    <div class="bottom-toolbar" aria-label="展示设置">
+      <div class="size-control"><label for="sizeRange">展示大小</label><span class="size-range-wrap"><input id="sizeRange" type="range" min="1" max="5" step="1" value="3" /><span class="size-ticks" aria-hidden="true"><i>最小</i><i>较小</i><i>标准</i><i>较大</i><i>最大</i></span></span><span id="sizeValue">标准</span><label class="column-input-label" for="columnInput">列数<input id="columnInput" type="number" min="1" max="20" step="1" value="4" inputmode="numeric" /></label></div>
+      <div class="load-mode" role="group" aria-label="加载内容">
+        <button type="button" data-load-mode="video" class="active" aria-pressed="true">只加载视频</button>
+        <button type="button" data-load-mode="image" aria-pressed="false">只加载图片</button>
+        <button type="button" data-load-mode="all" aria-pressed="false">都加载</button>
+      </div>
+    </div>
+    <div id="globalActions" class="global-actions" aria-label="播放器操作">
+      <span id="countLabel" class="count-label"></span>
+      <button id="muteAllButton" class="icon-button" title="一键静音" aria-label="一键静音">🔊</button>
+      <button id="pauseAllButton" class="icon-button" title="全部暂停" aria-label="全部暂停">⏸</button>
+      <button id="fullscreenButton" class="icon-button" title="全屏" aria-label="全屏">⛶</button>
+    </div>
+    <div id="zoomViewer" class="zoom-viewer" hidden role="dialog" aria-label="放大预览"><div id="zoomContent" class="zoom-content"></div></div>
+    <div id="treeContextMenu" class="tree-context-menu" hidden><button id="closeFolderContextButton" type="button" hidden>关闭目录树</button><button id="deleteFolderButton" type="button">移动到 _trash</button></div>
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

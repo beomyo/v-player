@@ -1,0 +1,31 @@
+{
+  "name": "video-wall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A desktop video wall for Windows",
+  "author": "Video Wall",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "desktop": "npm run build && electron .",
+    "desktop:dev": "electron .",
+    "dist:win": "npm run build && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.10"
+  },
+  "main": "src/electron-main.cjs",
+  "build": {
+    "appId": "com.videowall.desktop",
+    "productName": "Video Wall",
+    "compression": "maximum",
+    "files": ["dist/index.html", "dist/assets/**/*", "src/**/*.cjs", "package.json"],
+    "asarUnpack": ["src/media-worker.cjs", "src/media-types.cjs"],
+    "directories": { "buildResources": "build", "output": "release" },
+    "win": { "target": "nsis", "artifactName": "Video-Wall-Setup-${version}.${ext}" }
+  }
+}

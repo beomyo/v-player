@@ -1,0 +1,41 @@
+.bottom-toolbar {
+  opacity: 0;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(8px);
+  transition: opacity .2s, transform .2s;
+}
+.bottom-toolbar:hover,
+.bottom-toolbar:focus-within {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.sidebar-collapse {
+  opacity: 0;
+  pointer-events: auto;
+  top: 12px;
+  transition: opacity .2s;
+}
+.sidebar-collapse:hover,
+.sidebar-collapse:focus-visible {
+  opacity: 1;
+}
+.video-card.media-loading::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border: 2px solid #ffffff45;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: media-loading-spin .7s linear infinite;
+  pointer-events: none;
+}
+@keyframes media-loading-spin { to { transform: rotate(360deg); } }
+@media(max-width:700px) {
+  .bottom-toolbar:hover,
+  .bottom-toolbar:focus-within { transform: none; }
+}
